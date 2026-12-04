@@ -37,6 +37,22 @@ curl https://www.talkpix.ai/api/v1/videos \
 
 The response is `201 Created` with a video object whose `status` is `processing`. Poll `GET /videos/{id}` every few seconds until `status` is `completed` and `video_url` is set. A typical 10-second video takes about a minute.
 
+## Estimate credits before rendering
+
+With `TALKPIX_KEY` set as above, use the same script and resolution you plan to send to `/videos`. The estimate requires an API key and costs no credits.
+
+```bash
+curl --fail-with-body --silent --show-error \
+  https://www.talkpix.ai/api/v1/estimate \
+  -H "Authorization: Bearer $TALKPIX_KEY" \
+  -H "Content-Type: application/json" \
+  --data '{"script":"Hello from a talking photo. Here is a quick update.","resolution":"720p"}'
+```
+
+Use `estimated_seconds` and `credits` to show the estimated reservation before offering to start the render. The final charge follows the finished duration, rounded up to the next second.
+
+To compare the cash needed for complete credit packs at 720p and 1080p, see the [worked Talking Photo purchase examples](https://www.talkpix.ai/research/talking-photo-price-index#video-workloads). The separate [October 2026 provider pricing snapshot on Kaggle](https://www.kaggle.com/datasets/talkpixai/talking-photo-price-index-october-2026) documents the dataset and methodology.
+
 ## Examples
 
 | File | What it shows |
