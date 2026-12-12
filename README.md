@@ -8,14 +8,14 @@ This repo has small, copy-paste examples for the [TalkPix developer API](https:/
 - Auth: `Authorization: Bearer tpx_live_…` (create a key on **Account → API** at [talkpix.ai](https://www.talkpix.ai))
 - Pricing: 1 credit per rendered second at 720p, 2 at 1080p, from the same credits as the TalkPix studio. Credits are reserved before a render starts and refunded automatically if it fails.
 
-Prefer a typed client? Use the official Node.js package [`talkpix`](https://www.npmjs.com/package/talkpix) ([source](https://github.com/TalkPix-AI/talkpix-node)): `npm install talkpix`.
+Prefer a typed client? Use the official Node.js package [`talkpix`](https://www.npmjs.com/package/talkpix) ([source](https://github.com/TalkPix-AI/talkpix-node), `npm install talkpix`) or the Python client [`talkpix`](https://pypi.org/project/talkpix/) (`pip install talkpix`).
 
 ## Use TalkPix from Claude or ChatGPT (MCP)
 
 No code needed: TalkPix is also a hosted MCP server, so Claude and ChatGPT can make talking photos, product video ads and AI videos with your TalkPix credits. The assistant quotes the cost first and starts only after you say yes.
 
 - Endpoint: `https://www.talkpix.ai/api/mcp` (Streamable HTTP, OAuth sign-in)
-- Claude: **Settings → Connectors → Add custom connector** → [setup guide](https://www.talkpix.ai/claude?utm_source=github&utm_medium=readme&utm_campaign=assistant-launch-2026-11)
+- Claude: **Customize → Connectors → Add → Add custom connector** → [setup guide](https://www.talkpix.ai/claude?utm_source=github&utm_medium=readme&utm_campaign=assistant-launch-2026-11)
 - ChatGPT: developer mode, then **Apps & Connectors → Create** → [setup guide](https://www.talkpix.ai/chatgpt?utm_source=github&utm_medium=readme&utm_campaign=assistant-launch-2026-11)
 - Official MCP Registry: `io.github.talkpixai/talkpix` · server metadata: [TalkPix-AI/talkpix-mcp](https://github.com/TalkPix-AI/talkpix-mcp)
 
@@ -70,7 +70,7 @@ To compare the cash needed for complete credit packs at 720p and 1080p, see the 
 | `POST` | `/videos` | Start a talking-photo render |
 | `GET` | `/videos/:id` | Retrieve one render (status, `video_url`) |
 | `GET` | `/videos` | List renders started with your keys |
-| `POST` | `/estimate` | Credits a script will reserve (free) |
+| `POST` | `/estimate` | Credits a script will reserve (0 credits spent) |
 | `POST` | `/uploads` | Direct-upload URL for a private photo or audio file |
 | `GET` | `/voices` | Voices, languages and direction presets |
 | `GET` | `/me` | Account behind the key and its credit balance |
@@ -99,9 +99,11 @@ Never put an API key in a browser or mobile app. Call the API from your server.
 ## Links
 
 - Full reference: https://www.talkpix.ai/developers
-- Node.js client: https://github.com/TalkPix-AI/talkpix-node
+- Node.js client: https://www.npmjs.com/package/talkpix ([source](https://github.com/TalkPix-AI/talkpix-node))
+- Python client: https://pypi.org/project/talkpix/
+- Hosted MCP setup: [Claude](https://www.talkpix.ai/claude) · [ChatGPT](https://www.talkpix.ai/chatgpt)
 - Pricing: https://www.talkpix.ai/pricing
-- Tutorial: [Turn a photo and a script into a lip-synced MP4 with one API call](https://talkpixai.hashnode.dev/turn-a-photo-and-a-script-into-a-lip-synced-mp4-with-one-api-call)
+- Tutorials: [Turn a photo and a script into a lip-synced MP4 with one API call](https://talkpixai.hashnode.dev/turn-a-photo-and-a-script-into-a-lip-synced-mp4-with-one-api-call) · [Verifying TalkPix webhook signatures in Node.js and Python](https://dev.to/flowline_center_4fa2ef20e/verifying-webhook-signatures-in-nodejs-and-python-and-the-3-mistakes-that-break-it-1193)
 - Support: support@talkpix.ai
 
 ## License
